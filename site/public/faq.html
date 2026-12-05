@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RebelSync – FAQ and how it works</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png"><link rel="shortcut icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><meta name="description" content="How RebelSync keeps contacts in sync across your own Google accounts, where your data lives, and how to set up your phone."><link rel="stylesheet" href="/style.css"></head><body>
+<header><nav><a href="/">RebelSync</a></nav><h1>FAQ and how it works</h1><p class="lede">What RebelSync does, where your data lives, and how to undo a change.</p><p><a class="btn" href="/app/">Open RebelSync</a></p></header>
+<main>
+<nav class="toc"><a href="#who">Who it's for</a><a href="#how">How it works</a><a href="#data">Your data</a><a href="#undo">Undo</a><a href="#duplicates">Duplicates</a><a href="#phone">Phone setup</a><a href="#main-account">Main account</a><a href="#signin">Sign-in errors</a><a href="#work-account">Work or school blocks</a><a href="#stop">Stopping</a><a href="#cost">Free</a></nav>
+
+<h2 id="who">Who is RebelSync for?</h2>
+<p>One person with several Google accounts, such as a personal Gmail, a work account, and a side-business account, who wants the same contacts in all of them. It only links accounts that belong to you. It is not for sharing contacts with other people. A work or school administrator may block the app. If that happens, see <a href="#work-account">what you and your administrator can do</a>.</p>
+
+
+<h2>Why would I want it?</h2>
+<ul>
+<li>You start a new job on Google Workspace and have to look up a long-time contact in your personal Gmail every time you email them.</li>
+<li>Your professional contacts live only at work. You get fired, and that network is gone.</li>
+<li>You're moving from one Gmail to another and don't want to rebuild the list by hand.</li>
+</ul>
+
+
+<h2 id="how">How does it work?</h2>
+<ul>
+<li><strong>Your contact info never leaves your Google accounts.</strong> RebelSync is a Google Apps Script app. The rebelsync.com website is just the front door, plus a small sign-in helper page. Your contacts stay in Google.</li>
+<li><strong>The account you open it with owns the sync.</strong> The page shows which account that is. Not the right one? Click Switch account and pick the one you want.</li>
+<li><strong>Add your other accounts.</strong> Click <em>Add Google account</em> and sign in to each other account in Google's own sign-in window.</li>
+<li><strong>Preview, then approve.</strong> The first sync shows you what it will do. Nothing is written until you approve it.</li>
+<li><strong>Then it keeps going.</strong> RebelSync checks about every hour by default. You can choose every hour (the default), 1 day, 1 week, or only when you click Sync now. Opening the page does not start a sync. Syncs run on that schedule, or when you click Sync now.</li>
+</ul>
+
+
+<h2>What does the first sync do?</h2>
+<p>It only adds contacts that are missing and fills in empty fields. It does not delete anything or overwrite details you already have. Contacts are matched across accounts by email address, or by name and phone number. Two contacts with the same name are also matched when that name is unique in each account and their emails and phones don't conflict. Contacts that look alike but can't be matched for sure are copied as separate contacts and listed on the preview so you can check them.</p>
+
+
+<h2>What happens when the same contact is edited in two accounts?</h2>
+<p>If the same field was changed in both, the newer edit wins. If different fields were changed, both changes are kept.</p>
+
+
+<h2 id="data">Where is my data?</h2>
+<ul>
+<li><strong>Your contacts</strong> stay in Google Contacts in each of your accounts.</li>
+<li><strong>A “RebelSync History” Google Sheet</strong> in the owner account's Google Drive lists every change RebelSync makes.</li>
+<li><strong>A “RebelSync” folder</strong> in the same Drive holds the backup taken before the first sync and RebelSync's settings.</li>
+</ul>
+<p>RebelSync can only see Drive files it created itself. It never sees your passwords: you sign in to each account on Google's own pages. Nothing is sent to rebelsync.com or to us. See the <a href="/privacy">Privacy Policy</a> for details.</p>
+
+
+<h2 id="undo">Can I lose contacts? Can I undo a change?</h2>
+<ul>
+<li><strong>Back up first.</strong> Before your first sync, export each account's contacts from Google Contacts (<a href="https://support.google.com/contacts/answer/7199294">how to export</a>). RebelSync also saves its own backup before it writes anything.</li>
+<li><strong>Preview before the first sync.</strong> You see what will change before anything is written.</li>
+<li><strong>Every change is logged</strong> in the RebelSync History Sheet.</li>
+<li><strong>Deletes can be undone.</strong> After the first sync, deleting a contact in one account deletes it in the others. Deleted contacts go to Google Contacts trash, which Google keeps for about 30 days. RebelSync also saves a copy on the Deleted tab, and you can restore it from there to all your accounts for about 1 year.</li>
+<li><strong>Large deletes ask first.</strong> If one check would delete more than 25 contacts from an account (or more than 5% of a large one), RebelSync waits for you to confirm.</li>
+</ul>
+
+
+<h2 id="duplicates">Will I get duplicate contacts?</h2>
+<p>RebelSync matches the contacts that already exist across your accounts, so it doesn't add them twice. Contacts it can't be sure are the same person, such as two with the same name but different emails or phones, are copied as separate contacts. If any are the same person, merge them once in Google Contacts with <a href="https://support.google.com/contacts/answer/7078226">Merge &amp; fix</a> in any one account, and RebelSync updates your other accounts on the next sync: the merged contact is updated everywhere, and the extra copies go to Google Contacts trash. In a rare case, if the same new contact is created in two accounts at almost the same moment, you can get a duplicate. Merge &amp; fix will clean it up.</p>
+
+
+<h2 id="phone">How should I set up my phone after syncing?</h2>
+<p>Because every synced account now has the same contacts, show contacts from <strong>only one</strong> of your Google accounts on your phone. Otherwise you'll see each person two or more times.</p>
+<h3>iPhone</h3>
+<ul>
+<li><strong>Turn on Contacts for one Google account:</strong> Settings &gt; Apps &gt; Contacts &gt; Contacts Accounts. Add your Google account if needed and turn on Contacts. For your other synced Google accounts, turn Contacts off. (On iOS 17 and earlier, start at Settings &gt; Contacts.)</li>
+<li><strong>Save new contacts to Google:</strong> Settings &gt; Apps &gt; Contacts &gt; Default Account, then choose that Google account.</li>
+<li><strong>Have contacts in iCloud?</strong> Export them as a vCard from <a href="https://support.apple.com/guide/icloud/import-export-and-print-contacts-mmfba748b2/icloud">icloud.com/contacts</a> and <a href="https://support.google.com/contacts/answer/15147365">import that file into Google Contacts</a>. Then you won't end up with two separate lists.</li>
+</ul>
+<p>Apple help: <a href="https://support.apple.com/guide/iphone/add-or-remove-accounts-iph7edacccf9/ios">Add or remove accounts in Contacts on iPhone</a>. Google help: <a href="https://support.google.com/contacts/answer/2753077?co=GENIE.Platform%3DiOS">Sync Google Contacts with iPhone</a>.</p>
+<h3>Android</h3>
+<ul>
+<li>Google Contacts syncs automatically for every Google account on the phone.</li>
+<li><strong>Turn off Contacts sync for the extra accounts:</strong> in your phone's Settings, open Google &gt; All services &gt; Google Contacts sync, choose an account, and turn off <em>Sync to this device</em>. Menu names vary by phone; some phones use Settings &gt; Accounts and backup &gt; Manage accounts &gt; [account] &gt; Account sync &gt; Contacts.</li>
+<li><strong>Or just view one account:</strong> in the Contacts app, tap your profile picture at the top right and choose an account.</li>
+</ul>
+<p>Google help: <a href="https://support.google.com/contacts/answer/2753077?co=GENIE.Platform%3DAndroid">Sync Google Contacts on Android</a>, <a href="https://support.google.com/contacts/answer/30970?co=GENIE.Platform%3DAndroid">View contacts for one account</a>.</p>
+
+
+<h2 id="main-account">Can I change the main account?</h2>
+<p>The main account is the Google account that runs the sync. In RebelSync, open Settings, choose Change main account, and pick one of the other connected accounts. The sync, the schedule, and the settings move to that account. Contacts are not deleted. Each account already has its copy.</p>
+<p>Sign in as the account you picked and open RebelSync again to finish. The previous main account stops its hourly check. If an account loses access, RebelSync stops that run and asks you to reconnect it, or to move the sync to an account that still works. It does not keep reading contacts while it waits.</p>
+
+
+<h2 id="signin">I see “unable to open the file”. What now?</h2>
+<p>That Google error can appear when several Google accounts are signed in to the same browser. Open RebelSync in a window where only the owner account is signed in, such as a private or incognito window, or a separate browser profile.</p>
+
+
+<h2 id="work-account">My work or school account is blocked. What can I do?</h2>
+<p>If Google says the app is blocked, shows “Access blocked,” or mentions an administrator policy when you try to connect a work or school account, your organization’s administrator is blocking the app.</p>
+<p><strong>Use personal Gmail accounts instead, if you have them.</strong> RebelSync only needs two accounts that you can authorize. You can add the work account later if your administrator allows it. If they cannot allow it, RebelSync cannot sync that work or school account. Personal accounts you already connected stay as they are.</p>
+<p><strong>What to send your administrator.</strong> Ask them to allow RebelSync as a trusted third-party app (or to grant only the Google data it needs). RebelSync syncs contacts across Google accounts that belong to you. Your contact info never leaves your Google accounts. Homepage: <a href="https://rebelsync.com">rebelsync.com</a>. Privacy: <a href="/privacy">Privacy Policy</a>.</p>
+<p>In the Google Admin console, go to Menu &gt; Security &gt; Access and data control &gt; API controls, then open Manage Third-Party App Access (sometimes labeled Manage App Access). Choose Configure new app or Add app, pick OAuth App Name or Client ID, and search for RebelSync or paste this client ID:</p>
+<p><code>138014288505-nvg5qijf7p2d339148osbbvtlrnreqdv.apps.googleusercontent.com</code></p>
+<p>Allow the matching clients. Set access to Trusted, or to the specific Google data RebelSync requests: Contacts, Drive files it creates, and your email address. Google’s help: <a href="https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data">Control which apps access Google Workspace data</a>.</p>
+<p>Do not try to bypass your organization’s policy. Administrators who need more detail can email <a href="mailto:support@rebelsync.com">support@rebelsync.com</a>.</p>
+
+
+<h2 id="stop">How do I stop syncing?</h2>
+<ul>
+<li><strong>Remove one account:</strong> click <em>Disconnect</em> next to it in RebelSync.</li>
+<li><strong>Stop everything:</strong> in RebelSync, open Settings, then <em>Start over or delete RebelSync data</em>, and use <em>Delete RebelSync data</em>. It removes the RebelSync folder, the history Sheet, and the saved account connections. Or remove RebelSync from each account at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Removing access stops syncing; Delete RebelSync data is what clears the stored settings and Drive files.</li>
+</ul>
+<p>Either way, syncing stops. Contacts already synced stay in your accounts, because they are yours.</p>
+
+<h2 id="cost">Is it free? Who makes it?</h2><a id="free"></a><a id="support"></a>
+<p>RebelSync is 100% free. There is no paid tier, no ads, and no catch. RebelSync does not sell or share your data. If it helps you, you can <a href="https://buy.stripe.com/fZu8wR1AwcIcf9N00M3Je00" target="_blank" rel="noopener">leave an optional tip</a>. Tips never unlock features and are not tax-deductible.</p>
+<p>The source code is available under the <a href="/license">FSL-1.1-ALv2 license</a>, which becomes Apache-2.0 two years after each release. RebelSync is made by Andrew Rebele. Questions or problems: <a href="mailto:support@rebelsync.com">support@rebelsync.com</a>.</p>
+</main>
+<footer><a href="/">Home</a><a href="/faq">FAQ</a><a href="/privacy">Privacy Policy</a><a href="/terms">Terms</a><a href="/license">License</a><a href="mailto:support@rebelsync.com">support@rebelsync.com</a><a href="https://buy.stripe.com/fZu8wR1AwcIcf9N00M3Je00" target="_blank" rel="noopener">Leave a tip</a><p>© 2026 Andrew Rebele</p></footer></body></html>

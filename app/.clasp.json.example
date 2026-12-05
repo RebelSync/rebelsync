@@ -1,0 +1,5 @@
+{
+  "scriptId": "PUT_SCRIPT_ID_HERE",
+  "rootDir": "src",
+  "fileExtension": "js"
+}

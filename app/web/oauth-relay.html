@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jlmPbb5Kycij5dI0/FSMKeRn6UYd3tTo7EZlhoHE1ik='; style-src 'sha256-pGl7w5ORLqnQNKFEL2GX/eU7DcUpxOaqppoDc+oZ3mQ='; connect-src https://script.google.com https://script.googleusercontent.com; img-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
+    <title>RebelSync</title>
+    <style>
+      body { font-family: Georgia, serif; padding: 2rem; color: #1e1a16; background: #f3efe6; }
+    </style>
+  </head>
+  <body>
+    <p id="status">Connecting…</p>
+    <script>
+      // RebelSync © 2026 Andrew Rebele. Licensed under FSL-1.1-ALv2 (see LICENSE).
+      // Host this file at https://rebelsync.com/oauth-relay.html
+      // Replace the deployment id below with the anonymous web app /exec URL.
+      (function () {
+        var RELAY = "https://script.google.com/macros/s/PUT_ANONYMOUS_DEPLOYMENT_ID/exec";
+        var OPENER_ORIGIN = "https://rebelsync.com";
+        var params = new URLSearchParams(window.location.search);
+        var code = params.get("code") || "";
+        var state = params.get("state") || "";
+        var err = params.get("error") || "";
+        // 0.3.16: take the code out of the address bar and history at once.
+        try { window.history.replaceState(null, "", window.location.pathname); } catch (e0) {}
+        params = null;
+        var status = document.getElementById("status");
+        function done(msg) {
+          status.textContent = msg;
+          setTimeout(function () { try { window.close(); } catch (e) {} }, 400);
+        }
+        var stateOk = /^[A-Za-z0-9-]{20,80}$/.test(state);
+        var codeOk = code.length >= 8 && code.length <= 512 && /^[\x21-\x7e]+$/.test(code);
+        if (RELAY.indexOf("PUT_ANONYMOUS_DEPLOYMENT_ID") >= 0) {
+          status.textContent = "This relay is not configured yet.";
+        } else if (err) {
+          if (err === "access_denied") {
+            status.textContent = "Google did not grant access. You can close this tab.";
+            var help = document.createElement("p");
+            var lead = document.createElement("span");
+            lead.textContent = "Work or school account? ";
+            var a = document.createElement("a");
+            a.href = "https://rebelsync.com/faq#work-account";
+            a.textContent = "See what to do";
+            a.target = "_blank";
+            a.rel = "noopener";
+            var tail = document.createElement("span");
+            tail.textContent = ".";
+            help.appendChild(lead);
+            help.appendChild(a);
+            help.appendChild(tail);
+            status.parentNode.insertBefore(help, status.nextSibling);
+          } else {
+            status.textContent = "Google did not finish the sign-in. You can close this tab.";
+          }
+        } else if (!stateOk || !codeOk) {
+          status.textContent = "Something went wrong (no code). You can close this tab.";
+        } else {
+          // Only the hosted page at https://rebelsync.com listens for this message.
+          try {
+            var payload = { type: "rebelsync-oauth", spike: "rebelsync-oauth", code: code, state: state };
+            if (window.opener) window.opener.postMessage(payload, OPENER_ORIGIN);
+            payload = null;
+          } catch (e1) {}
+          var url = RELAY + "?state=" + encodeURIComponent(state) + "&code=" + encodeURIComponent(code);
+          code = "";
+          fetch(url, { credentials: "omit", mode: "no-cors", cache: "no-store", referrerPolicy: "no-referrer" })
+            .then(function () { done("Connected."); })
+            .catch(function () {
+              var img = new Image();
+              img.referrerPolicy = "no-referrer";
+              img.onload = img.onerror = function () { done("Connected."); };
+              img.src = url;
+            });
+        }
+      })();
+    
+</script>
+  </body>
+</html>

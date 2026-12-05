@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RebelSync</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/favicon-16.png" sizes="16x16" type="image/png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+    <style>
+      /* 0.3.20 restyle: one centered column, light and dark via variables. */
+      :root {
+        color-scheme: light dark;
+        --paper: #f7f7f5;
+        --card: #fff;
+        --ink: #1c1d1f;
+        --muted: #5f646c;
+        --line: #e4e4e0;
+        --edge: #c9c9c4;
+        --soft: #f3f3f0;
+        --copper: #0b57d0;
+        --copper-dark: #0b57d0;
+        --copper-hover: #0946a6;
+        --on: #fff;
+        --good: #1e8a4c;
+        --warn: #a85f00;
+        --bad: #b3261e;
+        --bad-soft: #fdecec;
+        --bad-edge: #f0c2c2;
+        --note: #f4f8fc;
+        --note-edge: #c5d7ea;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #15171a;
+          --card: #1f2226;
+          --ink: #eceef0;
+          --muted: #9aa0a8;
+          --line: #2d3136;
+          --edge: #454b52;
+          --soft: #262a2f;
+          --copper: #7aa7ff;
+          --copper-dark: #7aa7ff;
+          --copper-hover: #9dbcff;
+          --on: #0b1220;
+          --good: #4cc27a;
+          --warn: #e0a040;
+          --bad: #ff8a80;
+          --bad-soft: #3a1f1f;
+          --bad-edge: #6b2f2b;
+          --note: #1b2533;
+          --note-edge: #2e4466;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      a { color: var(--copper); }
+      button, input, select { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+      [hidden] { display: none !important; }
+      .wrap { max-width: 680px; margin: 0 auto; padding: 22px 16px 64px; }
+      header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
+      h1 { font-size: 1.4rem; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+      .owner { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+      .owner strong { color: var(--ink); font-weight: 600; }
+      .owner-hint { display: block; font-size: 14px; }
+      button.inline-link { background: none; border: 0; border-radius: 6px; padding: 0 2px; margin: 0; min-height: 24px; font: inherit; color: var(--muted); text-decoration: underline; text-underline-offset: 2px; box-shadow: none; }
+      button.inline-link:hover:not(:disabled) { color: var(--ink); }
+      header button.inline-link { min-height: 44px; font-size: 14px; }
+      .confirm { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); }
+      .confirm p { margin: 0 0 4px; }
+      .confirm .actions { margin-top: 6px; }
+      a.history-link, a.history-link:visited { color: var(--copper); text-decoration: underline; padding: 10px 4px; }
+      fieldset { border: 0; margin: 0 0 6px; padding: 0; min-width: 0; }
+      legend { font-size: 1rem; font-weight: 650; margin: 0 0 4px; padding: 0; }
+      /* Tabs: a tablist with an underline, not three buttons. */
+      nav { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 6px 0 14px; overflow-x: auto; }
+      nav button { background: none; border: 0; border-bottom: 3px solid transparent; border-radius: 0; padding: 10px 14px; min-height: 44px; color: var(--muted); font-weight: 600; }
+      nav button:hover { color: var(--ink); }
+      nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--copper); }
+      .ghost, .danger, .primary { border-radius: 10px; min-height: 44px; padding: 10px 18px; }
+      .ghost { border: 1px solid var(--edge); background: transparent; }
+      .ghost:hover:not(:disabled) { background: var(--soft); }
+      .primary, .danger { border: 0; font-weight: 600; }
+      .primary { background: var(--copper); color: var(--on); }
+      .primary:hover:not(:disabled) { background: var(--copper-hover); }
+      .primary:active:not(:disabled) { filter: brightness(0.92); }
+      .primary:disabled, .ghost:disabled, .danger:disabled, nav button:disabled { opacity: 0.55; cursor: not-allowed; }
+      :focus-visible { outline: 3px solid var(--copper); outline-offset: 2px; }
+      button.linkish { background: none; border: 0; padding: 8px 4px; min-height: 44px; color: var(--copper); text-decoration: underline; font-weight: 400; }
+      p button.linkish { min-height: 0; padding: 0 4px; }
+      .primary.syncing::before {
+        content: "";
+        display: inline-block;
+        width: 0.85em;
+        height: 0.85em;
+        margin-right: 0.5em;
+        border: 2px solid currentColor;
+        border-top-color: transparent;
+        border-radius: 50%;
+        vertical-align: -0.12em;
+        animation: rs-spin 0.7s linear infinite;
+      }
+      @keyframes rs-spin { to { transform: rotate(360deg); } }
+      .danger { background: var(--bad); color: var(--on); }
+      .banner { background: var(--bad-soft); border: 1px solid var(--bad-edge); color: var(--bad); padding: 12px 14px; border-radius: 12px; margin-bottom: 14px; }
+      main > * + * { margin-top: 12px; }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+      .card > button { margin: 10px 10px 0 0; }
+      h2 { font-weight: 650; font-size: 1.15rem; margin: 0 0 8px; letter-spacing: -0.01em; }
+      h3 { font-weight: 650; font-size: 1rem; margin: 0 0 4px; }
+      p { margin: 8px 0; }
+      .status-card .status { font-size: 1.15rem; }
+      .status-card[data-state="overdue"] { border-color: var(--warn); }
+      ol.steps { list-style: none; padding: 0; margin: 8px 0 0; counter-reset: step; }
+      ol.steps > li { counter-increment: step; padding: 12px 0; border-top: 1px solid var(--line); }
+      ol.steps > li > h3::before { content: counter(step) ". "; }
+      ol.steps > li.done > h3::after { content: " \2713"; color: var(--good); }
+      details.card > summary { cursor: pointer; font-weight: 650; min-height: 44px; display: flex; align-items: center; gap: 8px; list-style: none; }
+      details.card > summary::-webkit-details-marker { display: none; }
+      details.card > summary::before { content: ""; width: 0.5em; height: 0.5em; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform 0.15s; flex: none; }
+      details.card[open] > summary::before { transform: rotate(45deg); }
+      details.card[open] > summary { margin-bottom: 8px; }
+      details.danger-zone > summary { color: var(--bad); }
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+      .settings-block + .settings-block { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+      .muted { color: var(--muted); }
+      .status { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; }
+      .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--muted); display: inline-block; flex: none; margin-top: 0.5em; }
+      .dot.good { background: var(--good); }
+      .dot.warn { background: var(--warn); }
+      .dot.bad { background: var(--bad); }
+      ul.plain { list-style: none; padding: 0; margin: 8px 0; }
+      ul.plain li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); align-items: center; min-height: 56px; }
+      ul.plain li:first-child { border-top: 0; }
+      ul.bullets { margin: 6px 0; padding-left: 20px; }
+      ul.bullets li { margin: 4px 0; }
+      .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+      label.row { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; }
+      /* Switches: a real checkbox, drawn as a switch. */
+      label.switch-row { display: flex; gap: 14px; align-items: center; justify-content: space-between; margin: 0; padding: 10px 0; min-height: 56px; cursor: pointer; }
+      label.switch-row + label.switch-row { border-top: 1px solid var(--line); }
+      .switch-text { display: block; }
+      .switch-text strong { display: block; font-weight: 600; }
+      .switch-text .muted { display: block; font-size: 14px; font-weight: 400; }
+      input.switch { appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 48px; height: 28px; margin: 0; border-radius: 99px; background: var(--edge); cursor: pointer; transition: background 0.15s; }
+      input.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform 0.15s; }
+      input.switch:checked { background: var(--good); }
+      input.switch:checked::after { transform: translateX(20px); }
+      input.switch:disabled { opacity: 0.55; cursor: not-allowed; }
+      .samples { margin: 8px 0 0; padding-left: 18px; }
+      .samples li { margin: 4px 0; }
+      .decision { border: 2px solid var(--copper); margin-bottom: 16px; }
+      .decision-bar { position: sticky; top: 0; z-index: 2; background: var(--card); padding: 10px 0; border-bottom: 1px solid var(--line); }
+      .decision table { border-collapse: collapse; width: 100%; margin: 8px 0; }
+      .decision th, .decision td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--line); vertical-align: top; }
+      .decision th.num, .decision td.num { text-align: right; }
+      .decision details { border-top: 1px solid var(--line); padding: 10px 0; }
+      .decision summary { cursor: pointer; font-weight: 600; }
+      .review-card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+      .review-card.dismissed { opacity: 0.55; }
+      .review-card .ghost { min-height: 36px; padding: 4px 12px; }
+      .tip-line { font-size: 14px; }
+      button.tip-dismiss { background: none; border: 0; border-radius: 0; padding: 0; margin: 0 0 0 6px; white-space: nowrap; min-height: 0; width: auto; box-shadow: none; color: var(--muted); font-size: 13px; text-decoration: underline; vertical-align: baseline; }
+      button.tip-dismiss:hover { color: var(--ink); }
+      progress { width: 100%; height: 8px; accent-color: var(--copper); }
+      form.stack { display: grid; gap: 12px; }
+      label.field { display: grid; gap: 6px; }
+      select, input[type="text"] { border: 1px solid var(--edge); background: var(--card); border-radius: 10px; padding: 10px 12px; min-height: 44px; max-width: 100%; }
+      .empty { text-align: center; padding: 24px 8px 12px; }
+      .empty h3 { font-size: 1.1rem; }
+      .empty p { margin: 6px 0 0; color: var(--muted); }
+      footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+      footer a { color: var(--muted); }
+      pre.diag { white-space: pre-wrap; word-break: break-word; background: var(--soft); padding: 12px; border-radius: 12px; }
+      .notice { background: var(--note); border: 1px solid var(--note-edge); border-radius: 12px; padding: 12px 14px; margin: 12px 0; }
+      .notice img { display: block; width: 240px; height: 240px; margin: 8px 0; background: #fff; }
+      .notice input[type="text"] { width: 100%; }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+      }
+      @media (max-width: 600px) {
+        .decision table { font-size: 15px; }
+        .decision th, .decision td { padding: 6px 4px; }
+        .decision td:first-child { overflow-wrap: anywhere; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div>
+          <h1>RebelSync</h1>
+          <p id="owner" class="owner" hidden></p>
+        </div>
+        <button type="button" id="switch-account" class="inline-link" hidden>Switch account</button>
+      </header>
+      <nav role="tablist" aria-label="RebelSync sections" hidden>
+        <button type="button" role="tab" id="tab-sync" aria-controls="main" data-tab="sync" aria-selected="true">Sync</button>
+        <button type="button" role="tab" id="tab-deleted" aria-controls="main" data-tab="deleted" aria-selected="false" tabindex="-1" hidden>Deleted</button>
+        <button type="button" role="tab" id="tab-settings" aria-controls="main" data-tab="settings" aria-selected="false" tabindex="-1">Settings</button>
+      </nav>
+      <p id="banner" class="banner" role="alert" hidden></p>
+      <main id="main"></main>
+      <footer>
+        Your contact info never leaves your Google accounts. · <a href="https://rebelsync.com/privacy" target="_blank" rel="noopener">Privacy</a> · <a href="https://rebelsync.com/terms" target="_blank" rel="noopener">Terms</a> · <a href="mailto:support@rebelsync.com">support@rebelsync.com</a><span id="footer-tip" hidden> · <a href="https://buy.stripe.com/fZu8wR1AwcIcf9N00M3Je00" target="_blank" rel="noopener">Leave a tip</a></span>
+      </footer>
+    </div>
+    <script src="config.js?v=4ddfc799b5"></script>
+    <script src="rpc.js?v=a2a7c71e6f"></script>
+    <script src="host.js?v=9e503509af"></script>
+    <script src="ui.js?v=cdc8cc0b17"></script>
+  </body>
+</html>

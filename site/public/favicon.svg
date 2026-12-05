@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="RebelSync">
+  <!-- White R on #0b57d0 rounded square.
+       Inner leg edge is one straight diagonal from the stem (11,19) to the tip;
+       outer edge parallel (delta 8.5, 7). No crotch notch. -->
+  <rect width="32" height="32" rx="7" fill="#0b57d0"/>
+  <path fill="#ffffff" fill-rule="evenodd" d="
+    M 7 6
+    H 15.5
+    C 22.4 6 25.5 9.2 25.5 13.0
+    C 25.5 16.6 22.6 19 16.5 19
+    L 25 26
+    L 19.5 26
+    L 11 19
+    V 26
+    H 7
+    Z
+    M 11 9.5
+    V 15.8
+    H 15.5
+    C 18.5 15.8 20.2 14.4 20.2 13.0
+    C 20.2 11.6 18.5 9.5 15.5 9.5
+    Z"/>
+</svg>

@@ -1,0 +1,11 @@
+{
+  "name": "rebelsync",
+  "private": true,
+  "version": "0.3.27",
+  "description": "Sync contacts across one person's own Google accounts. Runs in Apps Script.",
+  "license": "FSL-1.1-ALv2",
+  "scripts": {
+    "test": "node dev/stamp-web.js && node test/core.test.js && node test/first-sync.test.js && node test/schedule.test.js && node test/auth-ui.test.js && node test/render-sync.test.js && node test/draft-0.3.8.test.js && node test/preserve-0.3.8.test.js && node test/errors.test.js && node test/web-client.test.js && node test/triggers.test.js && node test/move.test.js && node test/status-refresh.test.js && node test/speed-0.3.9.test.js && node test/data-0.3.11.test.js && node test/sync-now-ui.test.js && node test/compare-0.3.13.test.js && node test/manual-0.3.13b.test.js && node test/delete-time-0.3.13c.test.js && node test/post-write-0.3.13d.test.js && node test/edge-0.3.13e.test.js && node test/housekeep-0.3.13f.test.js && node test/footer-0.3.13g.test.js && node test/fixes-0.3.13h.test.js && node test/host-web-2026-11-11.test.js && node test/connect-web-2026-11-11.test.js && node test/identity-0.3.18.test.js && node test/returning-0.3.19.test.js && node test/restyle-0.3.20.test.js && node test/identity-0.3.22.test.js && node test/quiet-logs-0.3.22.test.js && node test/perf-0.3.22.test.js && node test/usage-0.3.23.test.js && node test/open-page-0.3.25.test.js && node test/work-account-0.3.26.test.js && node test/copy-separate-0.3.27.test.js",
+    "preview": "node dev/preview-server.js"
+  }
+}

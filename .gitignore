@@ -1,0 +1,22 @@
+# Clasp and credentials (keep .clasp.json.example)
+.clasp.json
+.clasprc.json
+.env
+.env.*
+
+# Live web-app config; copy from app/web/app/config.example.js
+app/web/app/config.js
+
+# Dependencies and logs
+node_modules/
+*.log
+npm-debug.log*
+
+# Archives, OS, Firebase deploy cache
+*.tgz
+*.tar.gz
+.DS_Store
+.firebase/
+
+# Never commit
+*SENSITIVE*

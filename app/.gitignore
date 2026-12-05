@@ -1,0 +1,10 @@
+.clasp.json
+.clasprc.json
+node_modules/
+*.log
+# Publish step (0.3.13e): live identifiers stay local. See web/app/config.example.js.
+web/app/config.js
+*.tgz
+*.tar.gz
+.DS_Store
+.env
